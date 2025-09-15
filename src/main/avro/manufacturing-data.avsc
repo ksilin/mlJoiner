@@ -1,0 +1,76 @@
+{
+  "type": "record",
+  "name": "ManufacturingData",
+  "namespace": "com.example.avro",
+  "doc": "Manufacturing process data with batch information and log sheet values",
+  "fields": [
+    {
+      "name": "processOrderId",
+      "type": "string",
+      "doc": "Unique identifier for the process order"
+    },
+    {
+      "name": "lineName",
+      "type": "string",
+      "doc": "Name of the production line"
+    },
+    {
+      "name": "equipmentName",
+      "type": "string",
+      "doc": "Name of the equipment used in the process"
+    },
+    {
+      "name": "triggerTimeUtc",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "UTC timestamp when the event was triggered"
+    },
+    {
+      "name": "materialId",
+      "type": "string",
+      "doc": "Identifier for the material being processed"
+    },
+    {
+      "name": "lotCode",
+      "type": "string",
+      "doc": "Lot code for traceability"
+    },
+    {
+      "name": "batchNumber",
+      "type": "int",
+      "doc": "Batch number in the sequence"
+    },
+    {
+      "name": "batchWeight",
+      "type": "double",
+      "doc": "Weight of the batch in units"
+    },
+    {
+      "name": "logsheetValues",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "LogsheetValue",
+          "namespace": "com.example.avro",
+          "doc": "Individual parameter value from the logsheet",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "doc": "Parameter identifier"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "doc": "Parameter value as string"
+            }
+          ]
+        }
+      },
+      "doc": "Array of logsheet parameter values"
+    }
+  ]
+}

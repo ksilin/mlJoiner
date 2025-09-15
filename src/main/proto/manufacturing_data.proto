@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package com.example.proto;
+
+option java_package = "com.example.proto";
+option java_outer_classname = "ManufacturingDataProtos";
+option java_multiple_files = true;
+
+// Manufacturing data message corresponding exactly to the Avro ManufacturingData schema
+message ManufacturingDataMessage {
+  string process_order_id = 1;
+  string line_name = 2;
+  string equipment_name = 3;
+  int64 trigger_time_utc = 4;  // timestamp in milliseconds
+  string material_id = 5;
+  string lot_code = 6;
+  int32 batch_number = 7;
+  double batch_weight = 8;
+  repeated LogsheetValue logsheet_values = 9;  // Array of logsheet parameter values
+}
+
+// Individual parameter value from the logsheet - matches Avro LogsheetValue exactly
+message LogsheetValue {
+  string id = 1;     // Parameter identifier
+  string value = 2;  // Parameter value as string
+}
+
+// API response message for HTTP calls
+message ApiResponseMessage {
+  bool success = 1;
+  int32 processed_value = 2;
+  string message = 3;
+  int64 processing_timestamp = 4;
+}

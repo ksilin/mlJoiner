@@ -1,0 +1,51 @@
+{
+  "type": "record",
+  "name": "DmoData",
+  "namespace": "com.example.avro",
+  "doc": "DMO production data with batch and material information",
+  "fields": [
+    {
+      "name": "datetime",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "UTC timestamp of the production event"
+    },
+    {
+      "name": "processOrder",
+      "type": "string",
+      "doc": "Process order identifier"
+    },
+    {
+      "name": "batchNumber",
+      "type": "int",
+      "doc": "Batch number within the process order"
+    },
+    {
+      "name": "processOrderBatch",
+      "type": "string",
+      "doc": "Combined process order and batch identifier"
+    },
+    {
+      "name": "materialId",
+      "type": "string",
+      "doc": "Material identifier being processed"
+    },
+    {
+      "name": "humidity",
+      "type": "double",
+      "doc": "Humidity measurement"
+    },
+    {
+      "name": "ctn",
+      "type": "double",
+      "doc": "Content or concentration measurement"
+    },
+    {
+      "name": "plantId",
+      "type": "string",
+      "doc": "Plant identifier where the production occurred"
+    }
+  ]
+}

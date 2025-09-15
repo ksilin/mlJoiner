@@ -1,0 +1,26 @@
+{
+  "type": "record",
+  "name": "HistorianData",
+  "namespace": "com.example.avro",
+  "doc": "Time-series sensor data from historian system",
+  "fields": [
+    {
+      "name": "tagName",
+      "type": "string",
+      "doc": "Unique identifier for the sensor tag"
+    },
+    {
+      "name": "dateTime",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "UTC timestamp when the measurement was taken"
+    },
+    {
+      "name": "value",
+      "type": "double",
+      "doc": "Measured value from the sensor"
+    }
+  ]
+}

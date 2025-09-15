@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package com.example.proto;
+
+option java_package = "com.example.proto";
+option java_outer_classname = "FactoryMetadataProtos";
+option java_multiple_files = true;
+
+// Manufacturing data message corresponding exactly to the Avro ManufacturingData schema
+message FactoryMetadataMessage {
+  string ROA1_Azure_HD_CV1334_CVEU_RB_P = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.F1313_PV_RB.PV  = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1474.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.CV1757_CVEU_RB.P = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.F1230.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1578_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.H1476.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1317_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1316_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1764.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1333_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1319_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.ASP_T1319_FD_Min = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.ASP_T1319_RE_Min = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.ASP_PV_Q1605_RB. = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1329_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.CV1112_CVEU_RB.P = 1 [json_name = "ROA1_Azure_HD.CV1334_CVEU_RB.P"];
+      string ROA1_Azure_HD.T1764_PV_RB.PV = 1 [json_name = "ROA1_Azure_HD.T1764_PV_RB.PV"];
+  string process_order_id = 10;
+  string line_name = 2;
+  string equipment_name = 3;
+  int64 trigger_time_utc = 4;  // timestamp in milliseconds
+  string material_id = 5;
+  string lot_code = 6;
+  int32 batch_number = 7;
+  double batch_weight = 8;
+  repeated LogsheetValue logsheet_values = 9;  // Array of logsheet parameter values
+}
+
+// Individual parameter value from the logsheet - matches Avro LogsheetValue exactly
+message LogsheetValue {
+  string id = 1;     // Parameter identifier
+  string value = 2;  // Parameter value as string
+}
+
+// API response message for HTTP calls
+message ApiResponseMessage {
+  bool success = 1;
+  int32 processed_value = 2;
+  string message = 3;
+  int64 processing_timestamp = 4;
+}

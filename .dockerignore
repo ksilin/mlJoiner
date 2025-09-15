@@ -1,0 +1,34 @@
+# Exclude source code (not needed in final image)
+src/
+.gradle/
+gradle/
+gradlew*
+build.gradle.kts
+settings.gradle.kts
+
+# Exclude test results and temporary files
+build/reports/
+build/tmp/
+build/test-results/
+*.log
+stderr.txt
+stdout.txt
+
+# Exclude development files
+.idea/
+.vscode/
+.claude/
+.taskmaster/
+*.md
+CONFIGURATION.md
+CLAUDE.md
+
+# Exclude git and other VCS
+.git/
+.gitignore
+
+# Exclude utility scripts
+util_scripts/
+
+# Keep only the shadow jar and resources we need
+!build/libs/mlJoiner-shadow.jar
